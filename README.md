@@ -66,19 +66,34 @@ With a clean dataset, we performed an exploratory analysis to uncover initial pa
 
 A statistical summary provided a quantitative overview of our data's distribution, showing the range, mean, and quartiles for each numerical feature.
 
+
+| Variable | vars | n | mean | sd | median | trimmed | mad | min | max | range | skew | kurtosis | se |
+| :--- | :--: | :-: | :---: | :---: | :---: | :---: | :---: | :--: | :---: | :---: | :--: | :---: | :--: |
+| **recipe*** | 1 | 895 | 448.00 | 258.51 | 448.00 | 448.00 | 332.10 | 1.00 | 895.00 | 894.00 | 0.00 | -1.20 | 8.64 |
+| **calories** | 2 | 895 | 435.94 | 453.02 | 288.55 | 356.89 | 317.26 | 0.14 | 3633.16 | 3633.02 | 2.03 | 6.02 | 15.14 |
+| **carbohydrate** | 3 | 895 | 35.07 | 43.95 | 21.48 | 26.62 | 23.20 | 0.03 | 530.42 | 530.39 | 3.74 | 25.40 | 1.47 |
+| **sugar** | 4 | 895 | 9.05 | 14.68 | 4.55 | 5.79 | 4.95 | 0.01 | 148.75 | 148.74 | 4.21 | 24.17 | 0.49 |
+| **protein** | 5 | 895 | 24.15 | 36.37 | 10.80 | 16.35 | 14.14 | 0.00 | 363.36 | 363.36 | 3.50 | 18.04 | 1.22 |
+| **category*** | 6 | 895 | 5.77 | 3.23 | 6.00 | 5.73 | 4.45 | 1.00 | 11.00 | 10.00 | 0.10 | -1.26 | 0.11 |
+| **servings** | 7 | 895 | 3.46 | 1.74 | 4.00 | 3.45 | 2.97 | 1.00 | 6.00 | 5.00 | 0.01 | -1.19 | 0.06 |
+| **high_traffic***| 8 | 895 | 1.40 | 0.49 | 1.00 | 1.38 | 0.00 | 1.00 | 2.00 | 1.00 | 0.40 | -1.84 | 0.02 |
+
+
+
+
 ### Visual Analysis
 
 Visualizations helped to reveal relationships between variables.
 
-* **Distribution of Calories:** The histogram shows that most recipes are under 1000 calories, but there is a long tail of very high-calorie recipes, indicating potential outliers.
+* **Distribution of Calories:** the histogram shows that most recipes are under 1000 calories, but there is a long tail of very high-calorie recipes, indicating potential outliers.
 
     ![Distribution of Calories](histograma_calorias_final.png)
 
-* **Recipe Categories:** The bar chart shows that 'Breakfast' and 'Chicken Breast' are the most frequent categories in our dataset.
+* **Recipe Categories:** the bar chart shows that 'Breakfast' and 'Chicken Breast' are the most frequent categories in our dataset.
 
     ![Recipe Categories](barras_categorias_final.png)
 
-* **Calories vs. Traffic:** The boxplot indicates that while the median calories are similar for both high and low traffic recipes, high-traffic recipes have a much wider range and more high-calorie outliers. This suggests that a simple rule based on calories alone is not sufficient to predict popularity.
+* **Calories vs. Traffic:** the boxplot indicates that while the median calories are similar for both high and low traffic recipes, high-traffic recipes have a much wider range and more high-calorie outliers. This suggests that a simple rule based on calories alone is not sufficient to predict popularity.
 
     ![Calories vs. Traffic](boxplot_calorias_trafego_final.png)
 
@@ -95,14 +110,14 @@ The task is a **supervised binary classification problem**. We are training a mo
 
 Two models were built to compare a simple approach against a more complex one.
 
-1.  **Baseline Model (Logistic Regression):** Chosen for its simplicity and interpretability. It attempts to find a linear relationship between the features and the outcome. As the EDA suggested, this was unlikely to be sufficient. The model performed poorly (**Accuracy: 39.1%**), confirming that the relationship between a recipe's characteristics and its popularity is not linear.
+1.  **Baseline Model (Logistic Regression):** chosen for its simplicity and interpretability. It attempts to find a linear relationship between the features and the outcome. As the EDA suggested, this was unlikely to be sufficient. The model performed poorly (**Accuracy: 39.1%**), confirming that the relationship between a recipe's characteristics and its popularity is not linear.
 
 
-2.  **Comparison Model (Random Forest):** Chosen for its high performance and ability to capture complex, non-linear relationships. A Random Forest operates like a "committee of experts" by building hundreds of individual decision trees and aggregating their votes. This "wisdom of the crowd" approach makes it highly effective.
+2.  **Comparison Model (Random Forest):** chosen for its high performance and ability to capture complex, non-linear relationships. A Random Forest operates like a "committee of experts" by building hundreds of individual decision trees and aggregating their votes. This "wisdom of the crowd" approach makes it highly effective.
 
 ### Model Evaluation
 
-Logistic Regression Model Performance was poor. The baseline confirmed that a simple linear approach was insufficient (**Accuracy: 39.1%**). The Random Forest, which builds a "committee" of decision trees, proved far more effective at capturing the complex patterns in the data.
+Logistic Regression Model Performance was poor. The baseline confirmed that a simple linear approach was insufficient (**Accuracy: 39.1%**).
 
 | | **Reference: Low** | **Reference: High** |
 | :--- | :---: | :---: |
@@ -110,7 +125,7 @@ Logistic Regression Model Performance was poor. The baseline confirmed that a si
 | **Prediction: High**| 6 | 4 |
 
 
-The Random Forest model was a resounding success. The evaluation on the test set yielded the following results:
+The Random Forest, which builds a "committee" of decision trees, proved far more effective at capturing the complex patterns in the data. It's use was a resounding success. The evaluation on the test set yielded the following results:
 
 | | **Reference: Low** | **Reference: High** |
 | :--- | :---: | :---: |
